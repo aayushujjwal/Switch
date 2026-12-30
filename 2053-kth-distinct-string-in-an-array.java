@@ -4,17 +4,14 @@ class Solution {
         for(String ch: arr){
             hm.put(ch, hm.getOrDefault(ch,0)+1);
         }
-        int i=1;
-        StringBuilder ans = new StringBuilder("");
         for(String ch : arr){
-            if(hm.get(ch) == 1 && i<=k){
-                if(i==k){
-                    ans.setLength(0);
-                    ans.append(ch);
-                }
-                i++;
+            if(hm.get(ch) == 1){
+                k--;
             }
+                if(k==0){
+                    return ch;
+                } 
         }
-        return ans.toString();
+        return "";
     }
 }
